@@ -33,11 +33,13 @@ h1{margin:14px 0 8px;font-size:clamp(2.6rem,13vw,3.8rem);line-height:.98;letter-
 .pill.new{background:linear-gradient(120deg,var(--ac),var(--ac2));color:var(--acon);font-weight:700}
 h2{margin:0;font-size:2rem;letter-spacing:-.03em;line-height:1.1}
 .dev{color:var(--mute);margin:4px 0 14px}
-.ver{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;color:var(--ac);background:var(--surf2);border-radius:14px;padding:10px 14px;overflow-x:auto;white-space:nowrap;margin-bottom:12px}
+.ver{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;color:#fff;background:var(--surf2);border-radius:14px;padding:10px 14px;overflow-x:auto;white-space:nowrap;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tile{background:var(--surf2);border-left:3px solid var(--ac);border-radius:6px 18px 18px 6px;padding:9px 13px}
 .tile:nth-child(3n){border-left-color:var(--ac2)}
 .tile.wide{grid-column:span 2}
+.tile.one{display:flex;align-items:center;gap:8px;padding-top:15px;padding-bottom:15px}
+.tile.one small,.tile.one b{display:inline}
 .tile small{display:block;color:var(--mute);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
 .tile b{font-size:.92rem;word-break:break-word}
 details>summary{cursor:pointer;list-style:none}
@@ -155,16 +157,16 @@ var TELEGRAM="https://t.me/YOUR_GROUP_LINK";
 var ROMS = [
  { device:"X6880", project:"XOS", name:"XOS 16.3.0", date:"2026-12-01", android:"Android 16", status:"Beta",
    target:"Infinix HOT 50 Pro+", base:"None",
-   build:"None", patch:"None", region:"Global -OP",
+   developer:"None", patch:"None", region:"Global -OP",
    working:[],
    bug:[],
    fixed:[],
    added:[],
    note:[],
    links:[] },
- { device:"X6880", project:"HiOS", name:"HiOS 16.3.0", date:"2026-11-27", android:"Android 16", status:"Beta",
+ { device:"X6880", project:"HiOS", name:"HiOS 16.3.0", date:"2026-11-27", android:"Android 16", status:"Beta Release",
    target:"Infinix Hot 50 Pro+", base:"Tecno Camon Slim 5G",
-   build:"Developer : Asphyciaa", patch:"2026-08-01", region:"Global -OP",
+   build:"Developer   :   Asphyciaa", patch:"2026-08-01", region:"Global -OP",
    working:["Face Unlock","Fingerprint on Display","Double Tap to Wake","Always On Display"],
    bug:["I don't know if you find it, please report it immediately."],
    fixed:["Battery Health Information","Bypass Charging"],
@@ -177,7 +179,7 @@ var ROMS = [
  // EXAMPLE card: delete this whole block before sharing the site
  { device:"X6880", project:"HiOS", name:"HiOS 16.3.0", date:"2026-11-30", android:"Android 16", status:"Beta",
    target:"Infinix Hot 50 Pro+", base:"----?",
-   build:"-", patch:"-", region:"-",
+   developer:"-", patch:"-", region:"-",
    working:[],
    bug:[],
    fixed:[],
@@ -187,13 +189,13 @@ var ROMS = [
  // XOS template: remove the comment marks, then fill in the data
  // ,{ device:"X6880", project:"XOS", name:"XOS 16.0.0", date:"2026-12-01", android:"Android 16", status:"Beta",
  //   target:"Infinix Hot 50 Pro+", base:"-",
- //   build:"-", patch:"-", region:"-",
+ //   developer:"-", patch:"-", region:"-",
  //   working:[], bug:[], fixed:[], added:[], note:[], links:[{label:"Super image", url:"https://pixeldrain.com/u/ID_SUPER"},{label:"Flashable zip", url:"https://pixeldrain.com/u/ID_FLASHABLE"}] }
 ];
 function fmt(d){var b=["January","February","March","April","May","June","July","August","September","October","November","December"],p=d.split("-");return b[+p[1]-1]+" "+(+p[2])+", "+p[0]}
 function esc(s){return String(s==null?"-":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function T(l,v,w){return '<div class="tile'+(w?' wide':'')+'"><small>'+l+'</small><b>'+esc(v)+'</b></div>'}
-function specs(r){return '<div class="ver">'+esc(r.build)+'</div><div class="grid">'+T("Android",r.android)+T("Build type",r.status)+T("Base device",r.base,1)+T("Security patch",r.patch)+T("Region",r.region)+'<details class="cl"><summary><div><small>Changelog</small><b>View changelog</b></div><span class="arrow">&#9662;</span></summary>'+logs(r)+'</details></div>'}
+function specs(r){return '<div class="ver">Base : '+esc(r.base)+'</div><div class="grid">'+T("Android",r.android)+T("Build type",r.status)+'<div class="tile wide one"><small>Developer :</small><b>'+esc(r.developer)+'</b></div>'+T("Security patch",r.patch)+T("Region",r.region)+'<details class="cl"><summary><div><small>Changelog</small><b>View changelog</b></div><span class="arrow">&#9662;</span></summary>'+logs(r)+'</details></div>'}
 function okUrl(u){return u&&u!="#"&&!/\/ID_[A-Z]+$/.test(u)&&u.indexOf("YOUR_")<0}
 function dl(r){var a=r.links||(r.link?[{label:"Download",url:r.link}]:[]);a=a.filter(function(x){return okUrl(x.url)});
 if(!a.length)return '<span class="dl off">Download link coming soon</span>';
