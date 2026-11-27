@@ -11,12 +11,12 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;overflow-x:hidden;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 .wrap{max-width:560px;margin:0 auto;padding:0 18px;position:relative}
-.hero{position:relative;padding:44px 0 26px}
+.hero{position:relative;padding:44px 0 14px}
 .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.22;z-index:-1;}
 .b1{width:220px;height:220px;background:var(--ac);top:-40px;right:-60px}
 .b2{width:200px;height:200px;background:var(--ac2);top:80px;left:-80px}
 .eyebrow{display:inline-block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);border:1px solid var(--line);border-radius:99px;padding:5px 14px}
-h1{margin:14px 0 8px;font-size:clamp(2.6rem,13vw,3.8rem);line-height:.98;letter-spacing:-.04em;background:linear-gradient(120deg,var(--text) 30%,var(--ac) 70%,var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{margin:14px 0 22px;font-size:clamp(2.6rem,13vw,3.8rem);line-height:.98;letter-spacing:-.04em;background:linear-gradient(120deg,var(--text) 30%,var(--ac) 70%,var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .tag{color:var(--mute);margin:0 0 18px;max-width:30ch}
 .stats{display:flex;gap:8px;flex-wrap:wrap}
 .stat{background:var(--surf);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:.8rem;color:var(--mute)}
@@ -74,17 +74,42 @@ details>summary::-webkit-details-marker{display:none}
 .fl.on{background:linear-gradient(120deg,var(--ac),var(--ac2));color:var(--acon);border-color:transparent;font-weight:700}
 .filters{padding-bottom:6px}
 .fl{padding:10px 22px;font-weight:600}
+.about{position:relative;max-width:42ch;padding-left:18px}
+.about::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:2px;border-radius:2px;background:linear-gradient(var(--ac),var(--ac2),transparent)}
+.about h3{margin:0 0 8px;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ac)}
+.about p{margin:0;color:var(--mute);font-size:.94rem;line-height:1.7}
+.pick{display:flex;align-items:center;gap:12px;margin:30px 4px 16px}
+.pick::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.eyebrow,h1,.about,.pick,.devtree{animation:rise .7s both}
+h1{animation-delay:.08s}.about{animation-delay:.18s}.pick{animation-delay:.28s}.devtree{animation-delay:.36s}
+.empty-card{border:1.5px dashed var(--line);border-radius:28px;padding:28px 20px;text-align:center}
+.empty-card .ei{width:44px;height:44px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:var(--surf2);color:var(--ac);font-size:1.25rem;animation:bob 1.9s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.empty-card h3{margin:0 0 4px;font-size:1.1rem}
+.empty-card p{margin:0;color:var(--mute);font-size:.9rem}
+.meta{margin:6px 0 4px}
+.nosel .dcell{padding-bottom:0}
+.nosel .dcell::before,.nosel .dcell::after{display:none}
+.tl.empty{margin:20px 0 0;padding-left:0}
+.tl.empty::before{display:none}
+.meta .tag{margin:0 0 12px;max-width:none}
 .devtree{margin:2px 0 4px}
 .devrow{display:flex;gap:8px;padding:2px 0 0}
-.dcell{position:relative;flex:none;padding-bottom:16px}
+.dcell{position:relative;flex:1 1 0;min-width:0;padding-bottom:16px}
 .dcell::before{content:"";position:absolute;left:calc(50% - 1px);top:calc(100% - 16px);height:16px;border-left:2px solid var(--ac);opacity:.55}
 .dcell::after{content:"";position:absolute;bottom:0;left:0;right:-8px;border-top:2px solid var(--ac);opacity:.55}
 .dcell:first-child::after{left:calc(50% - 1px)}
 .dcell:last-child::after{right:calc(50% - 1px)}
 .devchip{display:block;width:84px;text-align:center;font:inherit;font-size:.82rem;font-weight:700;letter-spacing:.06em;color:var(--mute);background:var(--surf);border:1px solid var(--line);border-radius:99px;padding:10px 0;white-space:nowrap;cursor:pointer}
-.devchip.on{color:var(--text);border-color:var(--ac)}
+.devchip{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;padding:16px 6px 14px;border-radius:26px;white-space:normal;letter-spacing:0;background:linear-gradient(165deg,var(--surf2),var(--surf));transition:transform .15s,box-shadow .25s,color .2s,border-color .25s}
+.devchip svg{width:24px;height:24px;margin-bottom:8px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.75;transition:color .2s,opacity .2s}
+.devchip b{font-size:.95rem;letter-spacing:.06em}
+.devchip small{font-size:.68rem;font-weight:500;line-height:1.25;color:var(--mute);letter-spacing:.01em}
+.devchip.on svg{color:var(--ac);opacity:1}
+.devchip:active{transform:scale(.95)}
+.devchip.on{color:var(--text);border-color:transparent;background:linear-gradient(165deg,var(--surf2),var(--surf)) padding-box,linear-gradient(135deg,var(--ac),var(--ac2)) border-box;border:1px solid transparent;box-shadow:0 12px 30px -12px var(--ac)}
 .devchip:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.sub{position:relative;margin-left:41px;padding-left:28px}
+.sub{position:relative;margin-left:calc((100% - 16px)/6 - 1px);padding-left:28px}
 .sub::before{content:"";position:absolute;left:0;top:0;width:24px;height:25px;border-left:2px solid var(--ac);border-bottom:2px solid var(--ac);border-bottom-left-radius:14px;opacity:.55}
 .sub .filters{padding-top:4px}
 .cd{position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s,border-color .35s}
@@ -113,7 +138,79 @@ body.open .sheet{transform:none}
 .sh h2{font-size:1.3rem}
 .x{font:inherit;background:var(--surf2);color:var(--text);border:0;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.1rem}
 .sheet .note{background:var(--surf2);border:0;margin-top:10px}
-@media (prefers-reduced-motion:reduce){.item{animation:none}.sheet,.scrim,.cd,.cd::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.item,.eyebrow,h1,.about,.pick,.devtree,.empty-card .ei{animation:none}.sheet,.scrim,.cd,.cd::after{transition:none}}
+
+/* ===== refinements v2 ===== */
+/* kartu: border tipis gradient + glow lembut */
+.feat{border-width:1.5px;background:linear-gradient(var(--surf),var(--surf)) padding-box,linear-gradient(155deg,var(--ac),var(--line) 42%,var(--line)) border-box;box-shadow:0 30px 60px -36px var(--ac)}
+.pills{margin-bottom:10px}
+/* tile: garis aksen lurus kecil, bukan border kiri melengkung */
+.tile,.cl>summary{border-left:0;border-radius:16px;position:relative;padding-left:20px}
+.tile::before,.cl>summary::before{content:"";position:absolute;left:9px;top:12px;bottom:12px;width:2px;border-radius:2px;background:var(--ac)}
+.tile:nth-child(3n)::before,.cl>summary::before{background:var(--ac2)}
+/* tombol: utama solid, kedua outline */
+.dl+.dl{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--ac);margin-top:10px}
+.dl+.dl i{background:var(--surf2);color:var(--ac)}
+.dl i{transition:transform .2s}
+.dl:active i{transform:translateY(2px)}
+/* pilihan device: state aktif jelas, yang lain meredup */
+.devchip{border-color:var(--line)}
+.devchip.on{background:linear-gradient(165deg,color-mix(in srgb,var(--ac) 18%,var(--surf2)),var(--surf)) padding-box,linear-gradient(135deg,var(--ac),var(--ac2)) border-box;box-shadow:0 14px 34px -14px var(--ac)}
+.devchip.on b{color:var(--ac2)}
+.devtree:not(.nosel) .devchip:not(.on){opacity:.6}
+.devtree:not(.nosel) .devchip:not(.on):active{opacity:.9}
+/* kedalaman: grain halus + blob bergerak pelan */
+body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.b1{animation:drift1 16s ease-in-out infinite alternate}
+.b2{animation:drift2 20s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(-40px,60px) scale(1.15)}}
+@keyframes drift2{to{transform:translate(50px,-40px) scale(1.1)}}
+/* gerak sentuh */
+.fl,.menu,.x,.devchip{transition:transform .15s,box-shadow .25s,opacity .25s,color .2s,border-color .25s}
+.fl:active,.menu:active,.x:active{transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){.b1,.b2{animation:none}.dl i,.fl,.menu,.x{transition:none}}
+
+/* ===== changelog: akordeon ===== */
+.ls{border-top:1px solid var(--line);padding:0}
+.lh{margin:0;padding:13px 2px;cursor:pointer}
+.lh .ct{margin-left:auto;font-size:.72rem;letter-spacing:0;text-transform:none;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);border-radius:99px;padding:1px 9px;min-width:24px;text-align:center}
+.lchev{color:var(--mute);font-size:.8rem;letter-spacing:0;transition:transform .2s}
+.ls[open] .lchev{transform:rotate(180deg)}
+.ls ul{padding:0 0 12px}
+.ls[open] ul{animation:lsin .22s ease-out}
+@keyframes lsin{from{opacity:0;transform:translateY(-5px)}}
+.lh:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){.ls[open] ul{animation:none}.lchev{transition:none}}
+
+/* ===== v6: changelog netral (tanpa warna-warni) + tanpa glow kartu ===== */
+.ls.ok,.ls.bug,.ls.fx,.ls.ad,.ls.nt{--c:var(--mute)}
+.lh{color:var(--text)}
+.lh .ct{background:var(--surf2);color:var(--mute)}
+.feat,.multi .feat{box-shadow:none}
+.cd::after,.multi .cd.sel::after{display:none}
+
+/* ===== v7: transisi halus saat pilih device ===== */
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+.dcell{transition:padding-bottom .38s var(--ease)}
+.dcell::before,.dcell::after{transition:opacity .3s}
+.nosel .dcell::before,.nosel .dcell::after{display:block;opacity:0}
+.subwrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows .38s var(--ease),opacity .3s}
+.subin{overflow:hidden;min-height:0}
+.nosel .subwrap{grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .38s var(--ease),opacity .2s,visibility 0s .38s}
+.devchip{position:relative}
+.devchip::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1.5px solid var(--ac);background:linear-gradient(165deg,color-mix(in srgb,var(--ac) 14%,transparent),transparent);opacity:0;transition:opacity .28s;pointer-events:none}
+.devchip.on{background:linear-gradient(165deg,var(--surf2),var(--surf));border:1px solid var(--line);box-shadow:0 14px 34px -14px var(--ac)}
+.devchip.on::after{opacity:1}
+.devchip b{transition:color .28s}
+.devchip svg{transition:color .28s,opacity .28s,transform .3s var(--ease)}
+.devchip.on svg{transform:scale(1.12)}
+.fl{position:relative;isolation:isolate}
+.fl::before{content:"";position:absolute;inset:-1px;border-radius:inherit;z-index:-1;background:linear-gradient(120deg,var(--ac),var(--ac2));opacity:0;transition:opacity .28s}
+.fl.on{background:var(--surf);border-color:transparent}
+.fl.on::before{opacity:1}
+.tl.out{opacity:0;transform:translateY(8px);transition:opacity .15s,transform .15s}
+.meta.in{animation:rise .5s both}
+@media (prefers-reduced-motion:reduce){.dcell,.dcell::before,.dcell::after,.subwrap,.nosel .subwrap,.devchip::after,.devchip svg,.fl::before,.tl.out{transition:none}.meta.in{animation:none}}
 </style>
 </head>
 <body>
@@ -123,11 +220,13 @@ body.open .sheet{transform:none}
 <div class="top"><span class="eyebrow">Port ROM</span>
 <button class="menu" id="menu" type="button" aria-label="Settings" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 <h1>Android<br>WorksLab</h1>
-<p class="tag" id="tag"></p>
-<div class="stats"><div class="stat"><b id="n">0</b> releases</div><div class="stat">Transsion</div></div>
+<div class="about"><h3>About Us</h3><p id="about"></p></div>
 </div>
 
+<div class="sec pick">Select Your Device</div>
 <div class="devtree" id="devs"></div>
+<div class="meta" id="meta"><p class="tag" id="tag"></p>
+<div class="stats"><div class="stat"><b id="n">0</b> <span id="nl">releases</span></div><div class="stat">Transsion</div></div></div>
 <div class="tl" id="list"></div>
 </div>
 
@@ -149,9 +248,15 @@ var PROJECTS=[
 // Device codes = the chips above the HiOS/XOS tabs. To add a device, add its code here,
 // then give its ROMs device:"CODE". A ROM without device counts as the first one.
 var DEVICES=["X6880","X6881","X6882"];
+// Model name shown under each device code. Edit freely.
+var DEVNAMES={X6880:"HOT 50 Pro+",X6881:"HOT 50 Pro 4G",X6882:"HOT 50 4G"};
+var PHONE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>';
 
 // Replace with your Telegram group link
 var TELEGRAM="https://t.me/YOUR_GROUP_LINK";
+
+// "About Us" text under the title. Edit freely.
+var ABOUT="Android WorksLab is a personal Android lab for port ROMs, mods, and experiments. It starts with Infinix and Transsion devices but is not limited to them. Every release is built and tested personally, kept lightweight, and updated regularly. Pick your device below to see its releases.";
 
 // New ROM: copy one { ... } block and edit it. Order is automatic, sorted by date.
 var ROMS = [
@@ -164,7 +269,7 @@ var ROMS = [
    added:[],
    note:[],
    links:[] },
- { device:"X6881", project:"HiOS", name:"HiOS 16.3.0", date:"2026-11-27", android:"Android 16", status:"Beta Release",
+ { device:"X6881", project:"HiOS", name:"HiOS 16.3.0", date:"2026-11-28", android:"Android 16", status:"Beta Release",
    target:"Infinix HOT 50 Pro 4G", base:"Tecno Camon Slim 5G",
    developer:"Asphyciaa", patch:"2026-08-01", region:"Global -OP",
    working:["Face Unlock","Fingerprint On Display","Double Tap To Wake","Always On Display"],
@@ -219,12 +324,12 @@ function okUrl(u){return u&&u!="#"&&!/\/ID_[A-Z]+$/.test(u)&&u.indexOf("YOUR_")<
 function dl(r){var a=r.links||(r.link?[{label:"Download",url:r.link}]:[]);a=a.filter(function(x){return okUrl(x.url)});
 if(!a.length)return '<span class="dl off">Download link coming soon</span>';
 return a.map(function(x){return '<a class="dl" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.label||"Download")+'<i>&#8595;</i></a>'}).join("")}
-function sec(c,t,a){if(!a||!a.length)return"";return '<div class="ls '+c+'"><div class="lh"><i></i>'+t+'</div><ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>'}
-function logs(r){return '<div class="log">'+sec("ok","Work",r.working)+sec("bug","Bug",r.bug)+sec("fx","Bug Fixed",r.fixed)+sec("ad","Added",r.added)+sec("nt","Note",r.note)+'</div>'}
+function sec(c,t,a){if(!a||!a.length)return"";return '<details class="ls '+c+'"><summary class="lh"><i></i>'+t+'<b class="ct">'+a.length+'</b><span class="lchev">&#9662;</span></summary><ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></details>'}
+function logs(r){var h=sec("ok","Work",r.working)+sec("bug","Bug",r.bug)+sec("fx","Bug Fixed",r.fixed)+sec("ad","Added",r.added)+sec("nt","Note",r.note);return '<div class="log">'+h.replace('<details class="ls','<details open class="ls')+'</div>'}
 ROMS.sort(function(a,b){return a.date<b.date?1:-1});
 var cur=PROJECTS[0].id,q=new URLSearchParams(location.search).get("p");
 PROJECTS.forEach(function(p){if(q&&q.toLowerCase()==p.id.toLowerCase())cur=p.id});
-var dev=DEVICES[0],qd=new URLSearchParams(location.search).get("d");
+var dev="",qd=new URLSearchParams(location.search).get("d");
 DEVICES.forEach(function(d){if(qd&&qd.toLowerCase()==d.toLowerCase())dev=d});
 var L=document.getElementById("list"),raf=0,pin=-1,pinY=0;
 function ytop(el){var y=0;while(el){y+=el.offsetTop;el=el.offsetParent}return y}
@@ -278,22 +383,29 @@ if(window.ResizeObserver)new ResizeObserver(sel).observe(L);
 function uniq(a,k){var o=[];a.forEach(function(r){if(r[k]&&o.indexOf(r[k])<0)o.push(r[k])});return o}
 var db=document.getElementById("devs");
 function drawD(){
-  // shown right to left: newest device first, XOS before HiOS (data order stays the same)
-  db.innerHTML='<div class="devrow">'+DEVICES.slice().reverse().map(function(d){
-    return '<div class="dcell"><button class="devchip'+(d==dev?' on':'')+'" data-d="'+esc(d)+'">'+esc(d)+'</button></div>'}).join("")
-    +'</div><div class="sub"><div class="filters">'
-    +PROJECTS.slice().reverse().map(function(p){return '<button class="fl'+(p.id==cur?' on':'')+'" data-p="'+esc(p.id)+'">'+esc(p.id)+'</button>'}).join("")
-    +'</div></div>';
+  if(!db.firstChild){
+    db.innerHTML='<div class="devrow">'+DEVICES.slice().reverse().map(function(d){
+      return '<div class="dcell"><button class="devchip" data-d="'+esc(d)+'">'+PHONE+'<b>'+esc(d)+'</b>'+(DEVNAMES[d]?'<small>'+esc(DEVNAMES[d])+'</small>':'')+'</button></div>'}).join("")
+      +'</div><div class="subwrap"><div class="subin"><div class="sub"><div class="filters">'
+      +PROJECTS.slice().reverse().map(function(p){return '<button class="fl" data-p="'+esc(p.id)+'">'+esc(p.id)+'</button>'}).join("")
+      +'</div></div></div></div>';
+  }
+  Array.prototype.forEach.call(db.querySelectorAll(".devchip"),function(b){var on=b.getAttribute("data-d")==dev;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  Array.prototype.forEach.call(db.querySelectorAll(".fl"),function(b){var on=b.getAttribute("data-p")==cur;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  db.className="devtree"+(dev?"":" nosel");
 }
 function setUrl(){try{history.replaceState(null,"","?d="+dev.toLowerCase()+"&p="+cur.toLowerCase())}catch(x){}}
 function render(){
+  var mt=document.getElementById("meta"),was=mt.style.display=="none";mt.style.display=dev?"":"none";if(dev&&was&&!RM){mt.classList.remove("in");void mt.offsetWidth;mt.classList.add("in")}
+  L.classList.toggle("empty",!dev);
+  if(!dev){L.innerHTML='<div class="empty-card"><div class="ei">&#8593;</div><h3>Select a device</h3><p>Pick your device above to see its ROM releases.</p></div>';return}
   var list=ROMS.filter(function(r){return r.project==cur&&(r.device||DEVICES[0])==dev}),pr=PROJECTS.filter(function(x){return x.id==cur})[0],h="";
   document.documentElement.setAttribute("data-project",cur.toLowerCase());
   document.getElementById("tag").textContent=pr.tag;
-  document.getElementById("n").textContent=list.length;
+  document.getElementById("n").textContent=list.length;document.getElementById("nl").textContent=list.length==1?"release":"releases";
   list.forEach(function(r,i){
     h+='<div class="item" style="--i:'+i+'"><span class="when">'+fmt(r.date)+'</span>';
-    h+='<div class="feat cd"><div class="pills">'+(i==0?'<span class="pill new">Latest</span>':'')+'<span class="pill">'+esc(r.android)+'</span><span class="pill">'+esc(r.status)+'</span></div>'
+    h+='<div class="feat cd">'+(i==0?'<div class="pills"><span class="pill new">Latest</span></div>':'')
       +'<h2>'+esc(r.name)+'</h2><p class="dev">'+esc(r.target)+'</p>'+specs(r)
       +dl(r)+'</div>';
     h+='</div>';
@@ -306,8 +418,13 @@ db.onclick=function(e){
   var bt=e.target.closest&&e.target.closest("button");if(!bt)return;
   var d=bt.getAttribute("data-d"),p=bt.getAttribute("data-p");
   if((!d||d==dev)&&(!p||p==cur))return;
-  if(d)dev=d;if(p)cur=p;setUrl();drawD();render();
+  var had=!!dev;
+  if(d)dev=d;if(p)cur=p;setUrl();drawD();
+  clearTimeout(db._t);
+  if(had&&!RM){L.classList.add("out");db._t=setTimeout(function(){render();L.classList.remove("out")},150)}
+  else{L.classList.remove("out");render()}
 };
+document.getElementById("about").textContent=ABOUT;
 var tg=document.getElementById("tg");tg.href=TELEGRAM;tg.target="_blank";tg.rel="noopener";
 var sheet=document.getElementById("sheet"),mb=document.getElementById("menu");
 function setSheet(o){document.body.classList.toggle("open",o);mb.setAttribute("aria-expanded",o);sheet.setAttribute("aria-hidden",!o);(o?document.getElementById("close"):mb).focus()}
