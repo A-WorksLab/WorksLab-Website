@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Android WorksLab</title>
+<meta name="description" content="Port ROMs for Infinix. HiOS and XOS builds with changelogs and downloads.">
+<style>
+:root{--bg:#1f1e1d;--surf:#292826;--surf2:#33312e;--text:#f0eee6;--mute:#a09b90;--ac:#d97757;--ac2:#e6a07a;--acon:#2a1710;--line:#3a3835;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f5f3ec;--surf:#fffdf8;--surf2:#ece9df;--text:#2b2926;--mute:#6b665d;--ac:#b4532f;--ac2:#cf7a4f;--acon:#fff;--line:#ddd9cc;color-scheme:light}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;overflow-x:hidden;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px;position:relative}
+.hero{position:relative;padding:44px 0 26px}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.22;z-index:-1;}
+.b1{width:220px;height:220px;background:var(--ac);top:-40px;right:-60px}
+.b2{width:200px;height:200px;background:var(--ac2);top:80px;left:-80px}
+.eyebrow{display:inline-block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);border:1px solid var(--line);border-radius:99px;padding:5px 14px}
+h1{margin:14px 0 8px;font-size:clamp(2.6rem,13vw,3.8rem);line-height:.98;letter-spacing:-.04em;background:linear-gradient(120deg,var(--text) 30%,var(--ac) 70%,var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--mute);margin:0 0 18px;max-width:30ch}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:var(--surf);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:.8rem;color:var(--mute)}
+.stat b{color:var(--text)}
+.tl{position:relative;margin-left:8px;padding-left:24px;margin-top:10px}
+.tl::before{content:"";position:absolute;left:0;top:6px;bottom:0;width:2px;background:linear-gradient(var(--ac),var(--ac2),transparent)}
+.item{position:relative;margin-bottom:26px;animation:rise .6s both;animation-delay:calc(var(--i)*.12s)}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+.item::before{content:"";position:absolute;left:-30px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--ac)}
+.when{display:inline-block;font-size:.78rem;color:var(--mute);margin-bottom:10px;letter-spacing:.04em}
+.feat{border:2px solid transparent;border-radius:34px;padding:22px;background:linear-gradient(var(--surf),var(--surf)) padding-box,linear-gradient(135deg,var(--ac),var(--ac2)) border-box;box-shadow:0 18px 50px -18px var(--ac)}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:.72rem;padding:4px 11px;border-radius:99px;background:var(--surf2);color:var(--mute)}
+.pill.new{background:linear-gradient(120deg,var(--ac),var(--ac2));color:var(--acon);font-weight:700}
+h2{margin:0;font-size:2rem;letter-spacing:-.03em;line-height:1.1}
+.dev{color:var(--mute);margin:4px 0 14px}
+.ver{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;color:var(--ac);background:var(--surf2);border-radius:14px;padding:10px 14px;overflow-x:auto;white-space:nowrap;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--surf2);border-left:3px solid var(--ac);border-radius:6px 18px 18px 6px;padding:9px 13px}
+.tile:nth-child(3n){border-left-color:var(--ac2)}
+.tile.wide{grid-column:span 2}
+.tile small{display:block;color:var(--mute);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+.tile b{font-size:.92rem;word-break:break-word}
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+.more{color:var(--ac);font-size:.88rem;margin-top:12px;display:inline-block}
+.log{margin-top:14px;font-size:.9rem}
+.ls{border-top:1px solid var(--line);padding:12px 0 4px}
+.lh{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;color:var(--c)}
+.lh i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.ls ul{margin:0;padding:0;list-style:none}
+.ls li{position:relative;padding:3px 0 3px 16px;color:var(--text)}
+.ls li::before{content:"";position:absolute;left:3px;top:.85em;width:5px;height:5px;border-radius:50%;background:var(--c);opacity:.6}
+.ls.ok{--c:#8aa874}.ls.bug{--c:#d6685a}.ls.fx{--c:#8fa6b8}.ls.ad{--c:var(--ac2)}.ls.nt{--c:#d4a95a}
+.dl{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:6px 6px 6px 22px;border-radius:99px;background:linear-gradient(120deg,var(--ac),var(--ac2));color:var(--acon);font-weight:700;text-decoration:none;transition:transform .15s}
+.dl:active{transform:scale(.97)}
+.dl.off{background:var(--surf2);color:var(--mute);pointer-events:none;padding:6px 22px}
+.dl.off i{display:none}
+.fl:focus-visible,.menu:focus-visible,.x:focus-visible,.dl:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.dl i{font-style:normal;background:var(--acon);color:var(--ac);border-radius:50%;width:42px;height:42px;display:grid;place-items:center;font-size:1.2rem}
+.old{background:var(--surf);border:1px solid var(--line);border-radius:24px;padding:14px 18px}
+.old .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.old h3{margin:0;font-size:1.1rem}
+.old .arrow{color:var(--mute);transition:transform .2s}
+.old[open] .arrow{transform:rotate(180deg)}
+.old .body{margin-top:14px}
+.note{background:var(--surf);border:1px solid var(--line);border-radius:26px;padding:18px;margin-top:8px}
+.note h3{margin:0 0 6px}.note p{margin:0;color:var(--mute)}
+.sec{margin:36px 4px 0;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 16px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.fl{font:inherit;font-size:.82rem;color:var(--mute);background:var(--surf);border:1px solid var(--line);border-radius:99px;padding:8px 18px;white-space:nowrap;cursor:pointer}
+.fl.on{background:linear-gradient(120deg,var(--ac),var(--ac2));color:var(--acon);border-color:transparent;font-weight:700}
+.filters{padding-bottom:6px}
+.fl{padding:10px 22px;font-weight:600}
+.devtree{margin:2px 0 4px}
+.devrow{display:flex;gap:8px;padding:2px 0 0}
+.dcell{position:relative;flex:none;padding-bottom:16px}
+.dcell::before{content:"";position:absolute;left:calc(50% - 1px);top:calc(100% - 16px);height:16px;border-left:2px solid var(--ac);opacity:.55}
+.dcell::after{content:"";position:absolute;bottom:0;left:0;right:-8px;border-top:2px solid var(--ac);opacity:.55}
+.dcell:first-child::after{left:calc(50% - 1px)}
+.dcell:last-child::after{right:calc(50% - 1px)}
+.devchip{display:block;width:84px;text-align:center;font:inherit;font-size:.82rem;font-weight:700;letter-spacing:.06em;color:var(--mute);background:var(--surf);border:1px solid var(--line);border-radius:99px;padding:10px 0;white-space:nowrap;cursor:pointer}
+.devchip.on{color:var(--text);border-color:var(--ac)}
+.devchip:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.sub{position:relative;margin-left:41px;padding-left:28px}
+.sub::before{content:"";position:absolute;left:0;top:0;width:24px;height:25px;border-left:2px solid var(--ac);border-bottom:2px solid var(--ac);border-bottom-left-radius:14px;opacity:.55}
+.sub .filters{padding-top:4px}
+.cd{position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s,border-color .35s}
+.cd::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 24px 40px -18px var(--ac);opacity:0;transition:opacity .35s;pointer-events:none}
+.multi .cd{transform:scale(.95);opacity:.55;transform-origin:50% 0}
+.multi .feat{box-shadow:none}
+.multi .cd.sel{transform:translateY(-4px) scale(1.02);opacity:1}
+.multi .cd.sel::after{opacity:.9}
+.multi .old.sel{border-color:var(--ac)}
+.cl{grid-column:span 2}
+.cl>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surf2);border-left:3px solid var(--ac2);border-radius:6px 18px 18px 6px;padding:9px 13px;cursor:pointer}
+.cl>summary small{display:block;color:var(--mute);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+.cl>summary b{font-size:.92rem}
+.cl .arrow{color:var(--mute);transition:transform .2s}
+.cl[open] .arrow{transform:rotate(180deg)}
+.cl.shut .arrow{transform:none}
+.cl .log{margin-top:10px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.menu{font:inherit;background:var(--surf);border:1px solid var(--line);color:var(--text);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.menu svg{width:20px;height:20px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:560px;margin:0 auto;background:var(--surf);border:1px solid var(--line);border-bottom:0;border-radius:28px 28px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .25s ease;max-height:85vh;overflow-y:auto}
+body.open .scrim{opacity:1;pointer-events:auto}
+body.open .sheet{transform:none}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sh h2{font-size:1.3rem}
+.x{font:inherit;background:var(--surf2);color:var(--text);border:0;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.1rem}
+.sheet .note{background:var(--surf2);border:0;margin-top:10px}
+@media (prefers-reduced-motion:reduce){.item{animation:none}.sheet,.scrim,.cd,.cd::after{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="top"><span class="eyebrow">Port ROM</span>
+<button class="menu" id="menu" type="button" aria-label="Settings" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+<h1>Android<br>WorksLab</h1>
+<p class="tag" id="tag"></p>
+<div class="stats"><div class="stat"><b id="n">0</b> releases</div><div class="stat">Transsion</div></div>
+</div>
+
+<div class="devtree" id="devs"></div>
+<div class="tl" id="list"></div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Settings" aria-hidden="true">
+<div class="sh"><h2>Settings</h2><button class="x" id="close" type="button" aria-label="Close">&#10005;</button></div>
+<div class="note"><h3>About</h3><p>Every ROM here is a personal port. Flash at your own risk and back up your data first.</p></div>
+<div class="note"><h3>Report a bug</h3><p>Found an issue? Send your report with logs through <a id="tg" style="color:var(--ac)" href="#">Telegram</a>.</p></div>
+</aside>
+
+<script>
+// Project list = the tabs on the site. To add a project, add one line here,
+// then add its ROMs to ROMS using the same project id. Custom colors: see data-project in the CSS.
+var PROJECTS=[
+ {id:"HiOS", tag:"Lightweight HiOS ports for Infinix. Regularly updated."},
+ {id:"XOS", tag:"XOS ports for Infinix. First build is on the way."}
+];
+
+// Device codes = the chips above the HiOS/XOS tabs. To add a device, add its code here,
+// then give its ROMs device:"CODE". A ROM without device counts as the first one.
+var DEVICES=["X6880","X6881","X6882"];
+
+// Replace with your Telegram group link
+var TELEGRAM="https://t.me/YOUR_GROUP_LINK";
+
+// New ROM: copy one { ... } block and edit it. Order is automatic, sorted by date.
+var ROMS = [
+ { device:"X6880", project:"HiOS", name:"HiOS 16.3.0", date:"2026-11-27", android:"Android 16", status:"Stable",
+   target:"Infinix Hot 50 Pro+", base:"Tecno Camon Slim 5G",
+   build:"HiOS-16.3.0-PORT-20261127", patch:"-", region:"-",
+   working:["Face Unlock","Fingerprint on Display","Double Tap to Wake","Always On Display"],
+   bug:["Unknown. Please report any you find"],
+   fixed:["Battery Health Information","Bypass Charging"],
+   added:["Intro video in About Phone","Changeable background in About Phone"],
+   note:["First boot takes a little longer because all odex/vdex files were removed to reduce size","If you find any other bugs, please report them"], links:[
+     {label:"Super image (fastboot)", url:"https://pixeldrain.com/u/ID_SUPER"},
+     {label:"Flashable zip (recovery)", url:"https://pixeldrain.com/u/ID_FLASHABLE"}
+   ] },
+ // EXAMPLE card: delete this whole block before sharing the site
+ { device:"X6880", project:"HiOS", name:"HiOS 16.2.0 (example)", date:"2026-10-15", android:"Android 16", status:"Beta",
+   target:"Infinix Hot 50 Pro+", base:"Tecno Camon Slim 5G",
+   build:"HiOS-16.2.0-PORT-20261015", patch:"-", region:"-",
+   working:["Face Unlock","Fingerprint on Display"],
+   bug:["Always On Display not working"],
+   fixed:["Camera crash on startup"],
+   added:["Custom boot animation"],
+   note:["Example entry. Replace or delete this block."],
+   links:[
+     {label:"Super image (fastboot)", url:"https://pixeldrain.com/u/ID_SUPER"},
+     {label:"Flashable zip (recovery)", url:"https://pixeldrain.com/u/ID_FLASHABLE"}
+   ] }
+ // XOS template: remove the comment marks, then fill in the data
+ // ,{ device:"X6880", project:"XOS", name:"XOS 16.0.0", date:"2026-12-01", android:"Android 16", status:"Beta",
+ //   target:"Infinix Hot 50 Pro+", base:"-",
+ //   build:"-", patch:"-", region:"-",
+ //   working:[], bug:[], fixed:[], added:[], note:[], links:[{label:"Super image", url:"https://pixeldrain.com/u/ID_SUPER"},{label:"Flashable zip", url:"https://pixeldrain.com/u/ID_FLASHABLE"}] }
+];
+function fmt(d){var b=["January","February","March","April","May","June","July","August","September","October","November","December"],p=d.split("-");return b[+p[1]-1]+" "+(+p[2])+", "+p[0]}
+function esc(s){return String(s==null?"-":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function T(l,v,w){return '<div class="tile'+(w?' wide':'')+'"><small>'+l+'</small><b>'+esc(v)+'</b></div>'}
+function specs(r){return '<div class="ver">'+esc(r.build)+'</div><div class="grid">'+T("Android",r.android)+T("Build type",r.status)+T("Base device",r.base,1)+T("Security patch",r.patch)+T("Region",r.region)+'<details class="cl"><summary><div><small>Changelog</small><b>View changelog</b></div><span class="arrow">&#9662;</span></summary>'+logs(r)+'</details></div>'}
+function okUrl(u){return u&&u!="#"&&!/\/ID_[A-Z]+$/.test(u)&&u.indexOf("YOUR_")<0}
+function dl(r){var a=r.links||(r.link?[{label:"Download",url:r.link}]:[]);a=a.filter(function(x){return okUrl(x.url)});
+if(!a.length)return '<span class="dl off">Download link coming soon</span>';
+return a.map(function(x){return '<a class="dl" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.label||"Download")+'<i>&#8595;</i></a>'}).join("")}
+function sec(c,t,a){if(!a||!a.length)return"";return '<div class="ls '+c+'"><div class="lh"><i></i>'+t+'</div><ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>'}
+function logs(r){return '<div class="log">'+sec("ok","Work",r.working)+sec("bug","Bug",r.bug)+sec("fx","Bug Fixed",r.fixed)+sec("ad","Added",r.added)+sec("nt","Note",r.note)+'</div>'}
+ROMS.sort(function(a,b){return a.date<b.date?1:-1});
+var cur=PROJECTS[0].id,q=new URLSearchParams(location.search).get("p");
+PROJECTS.forEach(function(p){if(q&&q.toLowerCase()==p.id.toLowerCase())cur=p.id});
+var dev=DEVICES[0],qd=new URLSearchParams(location.search).get("d");
+DEVICES.forEach(function(d){if(qd&&qd.toLowerCase()==d.toLowerCase())dev=d});
+var L=document.getElementById("list"),raf=0,pin=-1,pinY=0;
+function ytop(el){var y=0;while(el){y+=el.offsetTop;el=el.offsetParent}return y}
+var EASE="cubic-bezier(.2,.8,.2,1)",RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function offscreen(el){var r=el.getBoundingClientRect();return r.bottom<-8||r.top>window.innerHeight+8}
+function closeAuto(dd,anc){
+  var before=anc.getBoundingClientRect().top;
+  dd.open=false;
+  var diff=anc.getBoundingClientRect().top-before;
+  if(Math.abs(diff)>.5)window.scrollBy(0,diff);
+}
+function openCl(dd){
+  var lg=dd.querySelector(".log");dd.open=true;
+  if(lg&&!RM)lg.animate([{opacity:0,transform:"translateY(-8px)"},{opacity:1,transform:"none"}],{duration:260,easing:EASE});
+}
+function closeCl(dd){
+  var lg=dd.querySelector(".log");
+  if(!lg||RM){dd.open=false;return}
+  dd._c=1;dd.classList.add("shut");
+  var a=lg.animate([{opacity:1,transform:"none"},{opacity:0,transform:"translateY(-8px)"}],{duration:160,easing:"ease-out",fill:"forwards"});
+  a.onfinish=function(){dd.open=false;dd._c=0;dd.classList.remove("shut");a.cancel()};
+}
+L.addEventListener("click",function(e){
+  var sm=e.target.closest&&e.target.closest("details.cl>summary");if(!sm)return;
+  var d=sm.parentNode;e.preventDefault();
+  if(d._c)return;
+  if(d.open)closeCl(d);else openCl(d);
+});
+function sel(){
+  var cs=L.querySelectorAll(".cd"),vh=window.innerHeight,mx=document.documentElement.scrollHeight-vh,multi=cs.length>1,idx=0;
+  L.classList.toggle("multi",multi);
+  if(!cs.length)return;
+  if(multi&&mx>4){
+    var st=Math.max(0,Math.min(window.scrollY,mx)),ref=st+(st/mx)*vh,best=1e9;
+    for(var i=0;i<cs.length;i++){var t=ytop(cs[i]),b=t+cs[i].offsetHeight,d=ref<t?t-ref:(ref>b?ref-b:0);if(d<best){best=d;idx=i}}
+  }
+  if(pin>-1){if(Math.abs(window.scrollY-pinY)<60&&pin<cs.length)idx=pin;else pin=-1}
+  for(var k=0;k<cs.length;k++){
+    if(k!=idx){var dd=cs[k].querySelector("details.cl");if(dd&&dd.open&&!dd._c&&offscreen(dd))closeAuto(dd,cs[idx])}
+  }
+  for(var k2=0;k2<cs.length;k2++)cs[k2].classList.toggle("sel",k2==idx);
+}
+addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;sel()})},{passive:true});
+addEventListener("resize",sel);
+L.addEventListener("toggle",function(e){
+  var d=e.target;
+  if(d.classList&&d.classList.contains("cl")&&d.open){var c=d.closest(".cd");pin=Array.prototype.indexOf.call(L.querySelectorAll(".cd"),c);pinY=window.scrollY}
+  sel();
+},true);
+if(window.ResizeObserver)new ResizeObserver(sel).observe(L);
+function uniq(a,k){var o=[];a.forEach(function(r){if(r[k]&&o.indexOf(r[k])<0)o.push(r[k])});return o}
+var db=document.getElementById("devs");
+function drawD(){
+  // shown right to left: newest device first, XOS before HiOS (data order stays the same)
+  db.innerHTML='<div class="devrow">'+DEVICES.slice().reverse().map(function(d){
+    return '<div class="dcell"><button class="devchip'+(d==dev?' on':'')+'" data-d="'+esc(d)+'">'+esc(d)+'</button></div>'}).join("")
+    +'</div><div class="sub"><div class="filters">'
+    +PROJECTS.slice().reverse().map(function(p){return '<button class="fl'+(p.id==cur?' on':'')+'" data-p="'+esc(p.id)+'">'+esc(p.id)+'</button>'}).join("")
+    +'</div></div>';
+}
+function setUrl(){try{history.replaceState(null,"","?d="+dev.toLowerCase()+"&p="+cur.toLowerCase())}catch(x){}}
+function render(){
+  var list=ROMS.filter(function(r){return r.project==cur&&(r.device||DEVICES[0])==dev}),pr=PROJECTS.filter(function(x){return x.id==cur})[0],h="";
+  document.documentElement.setAttribute("data-project",cur.toLowerCase());
+  document.getElementById("tag").textContent=pr.tag;
+  document.getElementById("n").textContent=list.length;
+  list.forEach(function(r,i){
+    h+='<div class="item" style="--i:'+i+'"><span class="when">'+fmt(r.date)+'</span>';
+    h+='<div class="feat cd"><div class="pills">'+(i==0?'<span class="pill new">Latest</span>':'')+'<span class="pill">'+esc(r.android)+'</span><span class="pill">'+esc(r.status)+'</span></div>'
+      +'<h2>'+esc(r.name)+'</h2><p class="dev">'+esc(r.target)+'</p>'+specs(r)
+      +dl(r)+'</div>';
+    h+='</div>';
+  });
+  if(!list.length)h='<div class="note"><h3>First release coming soon</h3><p>Join the Telegram group to get notified when it drops.</p></div>';
+  document.getElementById("list").innerHTML=h;
+  requestAnimationFrame(sel);
+}
+db.onclick=function(e){
+  var bt=e.target.closest&&e.target.closest("button");if(!bt)return;
+  var d=bt.getAttribute("data-d"),p=bt.getAttribute("data-p");
+  if((!d||d==dev)&&(!p||p==cur))return;
+  if(d)dev=d;if(p)cur=p;setUrl();drawD();render();
+};
+var tg=document.getElementById("tg");tg.href=TELEGRAM;tg.target="_blank";tg.rel="noopener";
+var sheet=document.getElementById("sheet"),mb=document.getElementById("menu");
+function setSheet(o){document.body.classList.toggle("open",o);mb.setAttribute("aria-expanded",o);sheet.setAttribute("aria-hidden",!o);(o?document.getElementById("close"):mb).focus()}
+mb.onclick=function(){setSheet(true)};
+document.getElementById("close").onclick=document.getElementById("scrim").onclick=function(){setSheet(false)};
+document.addEventListener("keydown",function(e){if(e.key=="Escape"&&document.body.classList.contains("open"))setSheet(false)});
+drawD();render();
+</script>
+</body>
+</html>
