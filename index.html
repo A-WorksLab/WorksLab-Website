@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Android WorksLab</title>
+<title>WorksLab Android</title>
 <meta name="description" content="Port ROMs for Infinix. HiOS and XOS builds with changelogs and downloads.">
 <style>
 :root{--bg:#1f1e1d;--surf:#292826;--surf2:#33312e;--text:#f0eee6;--mute:#a09b90;--ac:#d97757;--ac2:#e6a07a;--acon:#2a1710;--line:#3a3835;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
@@ -227,6 +227,78 @@ body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opa
 .feat{background:radial-gradient(130% 60% at 12% 0%,color-mix(in srgb,var(--ac) 15%,transparent),transparent 65%) padding-box,linear-gradient(var(--surf),var(--surf)) padding-box,linear-gradient(155deg,var(--ac),var(--line) 42%,var(--line)) border-box}
 .feat,.multi .feat{box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 8%,transparent),0 26px 36px -30px var(--ac)}
 .multi .cd{opacity:.8}
+
+/* ===== v12: cahaya kartu lebih hidup + layout seragam ===== */
+.cd{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s,border-color .35s,box-shadow .35s}
+.feat{border-width:1.5px;background:
+ radial-gradient(120% 55% at 10% 0%,color-mix(in srgb,var(--ac) 26%,transparent),transparent 62%) padding-box,
+ radial-gradient(80% 40% at 100% 0%,color-mix(in srgb,var(--ac2) 12%,transparent),transparent 70%) padding-box,
+ linear-gradient(var(--surf),var(--surf)) padding-box,
+ linear-gradient(150deg,var(--ac2),color-mix(in srgb,var(--ac) 45%,var(--line)) 38%,var(--line) 70%) border-box}
+.feat::before{content:"";position:absolute;left:30px;right:30px;top:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ac2) 65%,#fff),transparent);opacity:.7}
+.feat,.multi .feat{box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 10%,transparent),0 28px 44px -30px var(--ac)}
+.multi .cd{opacity:.72}
+.multi .cd.sel{opacity:1;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 14%,transparent),0 0 0 1px color-mix(in srgb,var(--ac) 30%,transparent),0 0 40px -12px color-mix(in srgb,var(--ac) 55%,transparent),0 32px 50px -28px var(--ac)}
+.hd{align-items:center}
+.dev{margin:6px 0 0;font-size:.95rem}
+/* tombol download naik ke bawah judul */
+.dl{margin-top:16px;padding:5px 5px 5px 22px;box-shadow:0 12px 26px -14px var(--ac)}
+.dl i{width:40px;height:40px}
+.dl+.dl{margin-top:8px;box-shadow:inset 0 0 0 1.5px var(--ac)}
+.dl.off{justify-content:center;padding:13px 22px;margin-top:16px;box-shadow:none;font-weight:600}
+/* semua tile satu gaya: label kecil di atas, isi di bawah */
+.grid{margin-top:16px;gap:8px}
+.tile{display:flex;flex-direction:column;justify-content:center;min-height:60px;padding:10px 14px 10px 22px;border-radius:16px}
+.tile::before,.tile:nth-child(3n)::before{top:12px;bottom:12px;left:10px;background:linear-gradient(var(--ac),var(--ac2))}
+.tile small{font-size:.62rem;letter-spacing:.09em;white-space:nowrap}
+.tile b{font-size:.95rem;line-height:1.3}
+/* changelog: satu baris tipis */
+.cl>summary{padding:10px 14px 10px 22px}
+.cl>summary div{display:flex;align-items:baseline;gap:10px}
+
+/* ===== v13: Latest pindah ke samping tanggal, kecil, tanpa pill ===== */
+.latest{display:inline-flex;align-items:center;gap:6px;margin-left:12px;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ac2)}
+.latest::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ac2);box-shadow:0 0 8px var(--ac2)}
+
+/* ===== v14: jarak antar kartu lebih rapat ===== */
+.item{margin-bottom:12px}
+.multi .cd{transform:scale(.975)}
+
+/* ===== v15: nama developer di samping nama ROM ===== */
+.hd{align-items:baseline;column-gap:14px}
+.by{margin-left:auto;font-size:.95rem;font-weight:600;color:var(--ac2);letter-spacing:.01em;text-align:right;overflow-wrap:anywhere}
+
+/* ===== v16: chip developer, stats + tombol Telegram di depan, teaser rilis terbaru ===== */
+.hd h2{font-size:clamp(1.65rem,7.4vw,2rem)}
+.by{display:inline-flex;align-items:center;gap:7px;margin-left:auto;max-width:100%;padding:3px 11px 3px 3px;border-radius:99px;background:var(--surf2);border:1px solid var(--line);font-size:.82rem;font-weight:600;color:var(--text);text-align:left}
+.by i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.7rem;font-weight:800;color:var(--acon);background:linear-gradient(135deg,var(--ac),var(--ac2))}
+.by span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hstats{display:flex;flex-wrap:wrap;gap:4px 0;margin:18px 0 14px;font-size:.84rem;color:var(--mute);animation:rise .7s both;animation-delay:.24s}
+.hstats b{color:var(--text)}
+.hstats span+span::before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--mute);opacity:.6;margin:0 12px;vertical-align:middle}
+.tgbtn{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:99px;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--text);border:1.5px solid color-mix(in srgb,var(--ac) 70%,transparent);background:color-mix(in srgb,var(--ac) 10%,transparent);animation:rise .7s both;animation-delay:.3s;transition:transform .15s}
+.tgbtn svg{width:18px;height:18px;fill:none;stroke:var(--ac);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tgbtn:active{transform:scale(.96)}
+.tgbtn:focus-visible,.teaser:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.teaser{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;font:inherit;color:var(--text);cursor:pointer;border:1.5px solid transparent;border-radius:28px;padding:18px 20px;background:radial-gradient(120% 90% at 10% 0%,color-mix(in srgb,var(--ac) 20%,transparent),transparent 65%) padding-box,linear-gradient(var(--surf),var(--surf)) padding-box,linear-gradient(150deg,var(--ac2),var(--line) 55%) border-box;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 8%,transparent),0 22px 36px -28px var(--ac);transition:transform .15s;animation:rise .6s both}
+.teaser:active{transform:scale(.98)}
+.teaser .te{font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ac2)}
+.teaser .tn{font-size:1.6rem;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.teaser .tm{font-size:.86rem;color:var(--mute)}
+.teaser .tgo{margin-top:8px;font-size:.88rem;font-weight:600;color:var(--ac)}
+.teaser .tgo i{font-style:normal;display:inline-block;transition:transform .2s}
+.teaser:active .tgo i{transform:translateX(4px)}
+.thint{margin:14px 4px 0;font-size:.84rem;color:var(--mute);text-align:center}
+@media (prefers-reduced-motion:reduce){.hstats,.tgbtn,.teaser{animation:none}}
+
+/* chip developer: satu baris dengan judul, nama dipotong (…) kalau tidak muat */
+.hd{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center}
+.by{justify-self:end;margin-left:0;gap:6px;padding:3px 10px 3px 3px;max-width:100%}
+
+/* ===== v17: teaser rilis terbaru per device ===== */
+.tlist{display:grid;gap:12px}
+.thead{margin:2px 4px 12px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.teaser{animation-delay:calc(var(--i,0)*.1s)}
 </style>
 </head>
 <body>
@@ -235,8 +307,10 @@ body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opa
 <div class="blob b1"></div><div class="blob b2"></div>
 <div class="top"><span class="eyebrow">Port ROM</span>
 <button class="menu" id="menu" type="button" aria-label="Settings" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
-<h1>Android<br>WorksLab</h1>
+<h1>WorksLab<br>Android</h1>
 <div class="about"><h3>About Us</h3><p id="about"></p></div>
+<div class="hstats" id="hstats"></div>
+<a class="tgbtn" id="tgbtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l5.5 2L10 19l3-3.5 4.5 3.5L21 4z"/><path d="M8.5 13 21 4"/></svg>Join Telegram</a>
 </div>
 
 <div class="sec pick">Select Your Device</div>
@@ -269,7 +343,7 @@ var DEVNAMES={X6880:"HOT 50 Pro+",X6881:"HOT 50 Pro 4G",X6882:"HOT 50 4G"};
 var PHONE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>';
 
 // Replace with your Telegram group link
-var TELEGRAM="https://t.me/YOUR_GROUP_LINK";
+var TELEGRAM="https://t.me/aWorksLab";
 
 // "About Us" text under the title. Edit freely.
 var ABOUT="Android WorksLab is a personal Android lab for port ROMs, mods, and experiments. It starts with Infinix and Transsion devices but is not limited to them. Every release is built and tested personally, kept lightweight, and updated regularly. Pick your device below to see its releases.";
@@ -294,7 +368,8 @@ var ROMS = [
    added:["Opening Video On About Phone","Changing The Backgroun On About Phone","Opening Video When The Application Is Opened","Screen Record (90-FPS)","Dolby AtmosGrill"],
    note:["First boot takes a little longer because all odex/vdex files were removed to reduce size","If you find any other bugs, please report them"],
    links:[
-     {label:"Super image (fastboot)", url:"https://pixeldrain.com/u/trdUTjZe"}
+     {label:"Super image (fastboot)", url:"https://pixeldrain.com/u/trdUTjZe"},
+     {label:"Flashable zip (recovery)", url:"https://pixeldrain.com/u/p2VrHpcc"}
    ] },
  { device:"X6880", project:"XOS", name:"XOS 16.3.0", date:"2026-12-01", android:"Android 16", status:"Beta",
    target:"Infinix HOT 50 Pro+", base:"None",
@@ -305,7 +380,7 @@ var ROMS = [
    added:[],
    note:[],
    links:[] },
- { device:"X6880", project:"HiOS", name:"HiOS 16.3.0", date:"2026-11-27", android:"Android 16", status:"Beta Release",
+ { device:"X6880", project:"HiOS", name:"HiOS 16.3.0", date:"2026-11-27", android:"Android 16", status:"Release",
    target:"Infinix HOT 50 Pro+ 4G", base:"Tecno Camon Slim 5G",
    developer:"Asphyciaa", patch:"2026-08-01", region:"Global -OP",
    working:["Face Unlock","Fingerprint on Display","Double Tap to Wake","Always On Display"],
@@ -337,7 +412,8 @@ function fmt(d){var b=["January","February","March","April","May","June","July",
 function esc(s){return String(s==null?"-":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function T(l,v,w){return '<div class="tile'+(w?' wide':'')+'"><small>'+l+'</small><b>'+esc(v)+'</b></div>'}
 function dv(r){return r.developer!=null?r.developer:(r.build!=null?String(r.build).replace(/^\s*Developer\s*:\s*/i,''):null)}
-function specs(r){return '<div class="ver">Base : '+esc(r.base)+'</div><div class="grid">'+T("Android",r.android)+T("Build type",r.status)+'<div class="tile wide one"><small>Developer :</small><b>'+esc(dv(r))+'</b></div>'+T("Security patch",r.patch)+T("Region",r.region)+'<details class="cl"><summary><div><small>Changelog</small><b>View changelog</b></div><span class="arrow">&#9662;</span></summary>'+logs(r)+'</details></div>'}
+function by(r){var d=dv(r);if(d==null||/^\s*(-|none)?\s*$/i.test(String(d)))return"";var t=String(d).trim();return '<span class="by"><i>'+esc(Array.from(t)[0].toUpperCase())+'</i><span>'+esc(t)+'</span></span>'}
+function specs(r){return '<div class="grid">'+T("Android",r.android)+T("Build type",r.status)+T("Security patch",r.patch)+T("Region",r.region)+T("Base device",r.base,1)+'<details class="cl"><summary><div><small>Changelog</small><b>View changelog</b></div><span class="arrow">&#9662;</span></summary>'+logs(r)+'</details></div>'}
 function okUrl(u){return u&&u!="#"&&!/\/ID_[A-Z]+$/.test(u)&&u.indexOf("YOUR_")<0}
 function dl(r){var a=r.links||(r.link?[{label:"Download",url:r.link}]:[]);a=a.filter(function(x){return okUrl(x.url)});
 if(!a.length)return '<span class="dl off">Download link coming soon</span>';
@@ -416,15 +492,20 @@ function setUrl(){try{history.replaceState(null,"","?d="+dev.toLowerCase()+"&p="
 function render(){
   var mt=document.getElementById("meta"),was=mt.style.display=="none";mt.style.display=dev?"":"none";if(dev&&was&&!RM){mt.classList.remove("in");void mt.offsetWidth;mt.classList.add("in")}
   L.classList.toggle("empty",!dev);
-  if(!dev){L.innerHTML='<div class="empty-card"><div class="ei">&#8593;</div><h3>Select a device</h3><p>Pick your device above to see its ROM releases.</p></div>';return}
+  if(!dev){
+    var its=DEVICES.slice().reverse().map(function(c){var r=ROMS.filter(function(x){return(x.device||DEVICES[0])==c})[0];return r?{c:c,r:r}:null}).filter(Boolean);
+    if(its.length){
+      L.innerHTML=(its.length>1?'<div class="thead">Latest releases</div>':'')+'<div class="tlist">'+its.map(function(o,i){var c=o.c,t=o.r;
+        return '<button class="teaser" type="button" style="--i:'+i+'" data-d="'+esc(c)+'" data-p="'+esc(t.project)+'"><span class="te">Latest &middot; '+esc(c)+'</span><span class="tn">'+esc(t.name)+'</span><span class="tm">'+(DEVNAMES[c]?esc(DEVNAMES[c])+' &middot; ':'')+esc(t.project)+' &middot; '+fmt(t.date)+'</span><span class="tgo">View release <i>&#8594;</i></span></button>'}).join("")+'</div><p class="thint">Or pick your device above to see all of its releases.</p>'}
+    else L.innerHTML='<div class="empty-card"><div class="ei">&#8593;</div><h3>Select a device</h3><p>Pick your device above to see its ROM releases.</p></div>';
+    return}
   var list=ROMS.filter(function(r){return r.project==cur&&(r.device||DEVICES[0])==dev}),pr=PROJECTS.filter(function(x){return x.id==cur})[0],h="";
   document.documentElement.setAttribute("data-project",cur.toLowerCase());
   document.getElementById("tag").textContent=pr.tag;
   document.getElementById("n").textContent=list.length;document.getElementById("nl").textContent=list.length==1?"release":"releases";
   list.forEach(function(r,i){
-    h+='<div class="item" style="--i:'+i+'"><span class="when">'+fmt(r.date)+'</span>';
-    h+='<div class="feat cd"><div class="hd"><h2>'+esc(r.name)+'</h2>'+(i==0?'<span class="pill new">Latest</span>':'')+'</div><p class="dev">'+esc(r.target)+'</p>'+specs(r)
-      +dl(r)+'</div>';
+    h+='<div class="item" style="--i:'+i+'"><span class="when">'+fmt(r.date)+(i==0?'<b class="latest">Latest</b>':'')+'</span>';
+    h+='<div class="feat cd"><div class="hd"><h2>'+esc(r.name)+'</h2>'+by(r)+'</div><p class="dev">'+esc(r.target)+'</p>'+dl(r)+specs(r)+'</div>';
     h+='</div>';
   });
   if(!list.length)h='<div class="note"><h3>First release coming soon</h3><p>Join the Telegram group to get notified when it drops.</p></div>';
@@ -441,8 +522,15 @@ db.onclick=function(e){
   if(had&&!RM){L.classList.add("out");db._t=setTimeout(function(){render();L.classList.remove("out")},150)}
   else{L.classList.remove("out");render()}
 };
+L.addEventListener("click",function(e){
+  var t=e.target.closest&&e.target.closest(".teaser");if(!t)return;
+  dev=t.getAttribute("data-d");cur=t.getAttribute("data-p");setUrl();drawD();render();
+});
 document.getElementById("about").textContent=ABOUT;
 var tg=document.getElementById("tg");tg.href=TELEGRAM;tg.target="_blank";tg.rel="noopener";
+function pl(n,w){return '<span><b>'+n+'</b> '+w+(n==1?'':'s')+'</span>'}
+document.getElementById("hstats").innerHTML=pl(DEVICES.length,"device")+pl(PROJECTS.length,"project")+pl(ROMS.length,"release");
+document.getElementById("tgbtn").href=TELEGRAM;
 var sheet=document.getElementById("sheet"),mb=document.getElementById("menu");
 function setSheet(o){document.body.classList.toggle("open",o);mb.setAttribute("aria-expanded",o);sheet.setAttribute("aria-hidden",!o);(o?document.getElementById("close"):mb).focus()}
 mb.onclick=function(){setSheet(true)};
