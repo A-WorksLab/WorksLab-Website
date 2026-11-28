@@ -211,6 +211,22 @@ body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opa
 .tl.out{opacity:0;transform:translateY(8px);transition:opacity .15s,transform .15s}
 .meta.in{animation:rise .5s both}
 @media (prefers-reduced-motion:reduce){.dcell,.dcell::before,.dcell::after,.subwrap,.nosel .subwrap,.devchip::after,.devchip svg,.fl::before,.tl.out{transition:none}.meta.in{animation:none}}
+
+/* ===== v8: pill Latest di samping nama ROM ===== */
+.hd{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.hd .pill.new{font-size:.74rem;padding:4px 12px}
+
+/* ===== v9: pill Latest di tengah ruang kosong sebelah nama ===== */
+.hd{column-gap:0}
+.hd .pill.new{margin:0 auto}
+
+/* ===== v10: kartu terpilih tidak ikut membesar ===== */
+.multi .cd.sel{transform:translateY(-4px)}
+
+/* ===== v11: kartu lebih terang (cahaya dari atas, bukan glow di sisi) ===== */
+.feat{background:radial-gradient(130% 60% at 12% 0%,color-mix(in srgb,var(--ac) 15%,transparent),transparent 65%) padding-box,linear-gradient(var(--surf),var(--surf)) padding-box,linear-gradient(155deg,var(--ac),var(--line) 42%,var(--line)) border-box}
+.feat,.multi .feat{box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 8%,transparent),0 26px 36px -30px var(--ac)}
+.multi .cd{opacity:.8}
 </style>
 </head>
 <body>
@@ -269,7 +285,7 @@ var ROMS = [
    added:[],
    note:[],
    links:[] },
- { device:"X6881", project:"HiOS", name:"HiOS 16.3.0", date:"2026-11-28", android:"Android 16", status:"Beta Release",
+ { device:"X6881", project:"HiOS", name:"HiOS 16.3.0", date:"2026-11-28", android:"Android 16", status:"Release",
    target:"Infinix HOT 50 Pro 4G", base:"Tecno Camon Slim 5G",
    developer:"Asphyciaa", patch:"2026-08-01", region:"Global -OP",
    working:["Face Unlock","Fingerprint On Display","Double Tap To Wake","Always On Display"],
@@ -277,7 +293,9 @@ var ROMS = [
    fixed:["Bypass Charging","Battery Health Information"],
    added:["Opening Video On About Phone","Changing The Backgroun On About Phone","Opening Video When The Application Is Opened","Screen Record (90-FPS)","Dolby AtmosGrill"],
    note:["First boot takes a little longer because all odex/vdex files were removed to reduce size","If you find any other bugs, please report them"],
-   links:[] },
+   links:[
+     {label:"Super image (fastboot)", url:"https://pixeldrain.com/u/trdUTjZe"}
+   ] },
  { device:"X6880", project:"XOS", name:"XOS 16.3.0", date:"2026-12-01", android:"Android 16", status:"Beta",
    target:"Infinix HOT 50 Pro+", base:"None",
    developer:"None", patch:"None", region:"Global -OP",
@@ -405,8 +423,7 @@ function render(){
   document.getElementById("n").textContent=list.length;document.getElementById("nl").textContent=list.length==1?"release":"releases";
   list.forEach(function(r,i){
     h+='<div class="item" style="--i:'+i+'"><span class="when">'+fmt(r.date)+'</span>';
-    h+='<div class="feat cd">'+(i==0?'<div class="pills"><span class="pill new">Latest</span></div>':'')
-      +'<h2>'+esc(r.name)+'</h2><p class="dev">'+esc(r.target)+'</p>'+specs(r)
+    h+='<div class="feat cd"><div class="hd"><h2>'+esc(r.name)+'</h2>'+(i==0?'<span class="pill new">Latest</span>':'')+'</div><p class="dev">'+esc(r.target)+'</p>'+specs(r)
       +dl(r)+'</div>';
     h+='</div>';
   });
