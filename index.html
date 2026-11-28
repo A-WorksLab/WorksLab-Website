@@ -233,6 +233,7 @@ body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opa
 .feat{border-width:1.5px;background:
  radial-gradient(120% 55% at 10% 0%,color-mix(in srgb,var(--ac) 26%,transparent),transparent 62%) padding-box,
  radial-gradient(80% 40% at 100% 0%,color-mix(in srgb,var(--ac2) 12%,transparent),transparent 70%) padding-box,
+ radial-gradient(110% 48% at 88% 100%,color-mix(in srgb,var(--ac) 20%,transparent),transparent 70%) padding-box,
  linear-gradient(var(--surf),var(--surf)) padding-box,
  linear-gradient(150deg,var(--ac2),color-mix(in srgb,var(--ac) 45%,var(--line)) 38%,var(--line) 70%) border-box}
 .feat::before{content:"";position:absolute;left:30px;right:30px;top:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ac2) 65%,#fff),transparent);opacity:.7}
@@ -299,6 +300,47 @@ body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opa
 .tlist{display:grid;gap:12px}
 .thead{margin:2px 4px 12px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
 .teaser{animation-delay:calc(var(--i,0)*.1s)}
+
+/* ===== download: tumpukan yang membuka ke bawah ===== */
+.dlx{position:relative;margin-top:16px;height:calc(50px + min(var(--c,2),2)*8px);transition:height .42s cubic-bezier(.2,.8,.2,1)}
+.dlx.open{height:calc(50px + var(--c,2)*58px)}
+.dlx .dl{box-sizing:border-box;height:50px;margin:0}
+.dlx .dlmain{position:relative;z-index:5;width:100%;border:0;font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.dlx .dlmain i{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.dlx.open .dlmain i{transform:rotate(180deg)}
+.dlpanel{display:contents}
+.dlpanel .dl{position:absolute;left:0;right:0;top:0;justify-content:space-between;gap:10px;padding:5px;pointer-events:none;
+  color:var(--text);font-weight:700;
+  background:linear-gradient(color-mix(in srgb,var(--ac) 13%,var(--surf2)),color-mix(in srgb,var(--ac) 13%,var(--surf2)));
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ac) 85%,transparent);
+  transform-origin:50% 0;
+  transform:translateY(calc(min(var(--n),2)*8px)) scale(calc(1 - min(var(--n),2)*.05));
+  z-index:calc(5 - var(--n));filter:brightness(calc(1 - min(var(--n),2)*.14));
+  transition:transform .42s cubic-bezier(.2,.8,.2,1) calc(var(--n)*.04s),filter .3s}
+.dlpanel .dl span{flex:1;display:flex;flex-direction:column;align-items:center;line-height:1.15;min-width:0}
+.dlpanel .dl span small{font-size:.7rem;font-weight:600;color:var(--mute);letter-spacing:.05em}
+.dlpanel .dl>*{transition:opacity .25s .12s}
+.dlx:not(.open) .dlpanel .dl>*{opacity:0;transition-delay:0s}
+.dlpanel .dl .ti{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-style:normal;background:color-mix(in srgb,var(--ac) 22%,transparent);color:var(--ac2)}
+.dlpanel .dl i{background:linear-gradient(120deg,var(--ac),var(--ac2));color:var(--acon)}
+.dlx.open .dlpanel .dl{pointer-events:auto;transform:translateY(calc(var(--n)*58px));filter:none}
+.dlx.open .dlpanel .dl:active{transform:translateY(calc(var(--n)*58px)) scale(.97)}
+.dlpanel .dl:focus-visible{outline-offset:-3px}
+@media (prefers-reduced-motion:reduce){.dlx,.dlx .dlmain i,.dlpanel .dl{transition:none}}
+
+/* ===== efek kartu bertumpuk (Latest releases) ===== */
+.tlist{display:grid;gap:0;padding-bottom:4px}
+.teaser{grid-area:1/1;align-self:start;margin-top:calc(var(--i,0)*76px);position:relative;z-index:var(--z,1);transform-origin:50% 0;transform:scale(var(--k,1));filter:brightness(var(--bk,1));transition:transform .25s cubic-bezier(.2,.8,.2,1),filter .25s}
+.teaser:active{transform:scale(calc(var(--k,1)*.98))}
+.teaser:not(:last-child){box-shadow:0 -1px 0 color-mix(in srgb,#fff 8%,transparent) inset,0 18px 24px -18px rgba(0,0,0,.6)}
+.teaser:not(:last-child) .tm,.teaser:not(:last-child) .tgo{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.teaser{transition:none}}
+
+/* ===== nama developer di kartu Latest ===== */
+.teaser .trow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-width:0}
+.teaser .by{justify-self:auto;margin-left:auto;gap:5px;padding:2px 9px 2px 2px;font-size:.72rem;max-width:58%;flex:0 1 auto}
+.teaser .by i{width:18px;height:18px;font-size:.62rem}
+.teaser{margin-top:calc(var(--i,0)*84px)}
 </style>
 </head>
 <body>
@@ -350,14 +392,14 @@ var ABOUT="Android WorksLab is a personal Android lab for port ROMs, mods, and e
 
 // New ROM: copy one { ... } block and edit it. Order is automatic, sorted by date.
 var ROMS = [
- { device:"X6882", project:"HiOS", name:"HiOS 16.3.0", date:"2026-11-27", android:"Android 16", status:"Beta Release",
+ { device:"X6882", project:"HiOS", name:"HiOS 16.3.0", date:"2026-11-28", android:"Android 16", status:"Test Phase",
    target:"Infinix HOT 50 4G", base:"Tecno Camon Slim 5G",
-   developer:"None", patch:"2026-08-01", region:"Global -OP",
+   developer:"Asphyciaa", patch:"2026-08-01", region:"Global -OP",
    working:[],
    bug:[],
    fixed:[],
-   added:[],
-   note:[],
+   added:["Opening Video On About Phone","Changing The Backgroun On About Phone","Opening Video When The Application Is Opened","Screen Record (90-FPS)","Dolby AtmosGrill"],
+   note:["Rom is being tested by our tester so please be patient"],
    links:[] },
  { device:"X6881", project:"HiOS", name:"HiOS 16.3.0", date:"2026-11-28", android:"Android 16", status:"Release",
    target:"Infinix HOT 50 Pro 4G", base:"Tecno Camon Slim 5G",
@@ -415,9 +457,15 @@ function dv(r){return r.developer!=null?r.developer:(r.build!=null?String(r.buil
 function by(r){var d=dv(r);if(d==null||/^\s*(-|none)?\s*$/i.test(String(d)))return"";var t=String(d).trim();return '<span class="by"><i>'+esc(Array.from(t)[0].toUpperCase())+'</i><span>'+esc(t)+'</span></span>'}
 function specs(r){return '<div class="grid">'+T("Android",r.android)+T("Build type",r.status)+T("Security patch",r.patch)+T("Region",r.region)+T("Base device",r.base,1)+'<details class="cl"><summary><div><small>Changelog</small><b>View changelog</b></div><span class="arrow">&#9662;</span></summary>'+logs(r)+'</details></div>'}
 function okUrl(u){return u&&u!="#"&&!/\/ID_[A-Z]+$/.test(u)&&u.indexOf("YOUR_")<0}
+function dIco(l){var p=/flash/i.test(l)?'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>':(/super/i.test(l)?'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>':'<path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/>');return '<em class="ti"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg></em>'}
+function lb(l){var m=String(l).match(/^(.*?)\s*\((.*)\)\s*$/);return m?'<b>'+esc(m[1])+'</b><small>'+esc(m[2])+'</small>':'<b>'+esc(l)+'</b>'}
+var dlN=0;
 function dl(r){var a=r.links||(r.link?[{label:"Download",url:r.link}]:[]);a=a.filter(function(x){return okUrl(x.url)});
 if(!a.length)return '<span class="dl off">Download link coming soon</span>';
-return a.map(function(x){return '<a class="dl" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.label||"Download")+'<i>&#8595;</i></a>'}).join("")}
+if(a.length==1)return '<a class="dl" href="'+esc(a[0].url)+'" target="_blank" rel="noopener">'+esc(a[0].label||"Download")+'<i>&#8595;</i></a>';
+a=a.slice().sort(function(x,y){return (/flash/i.test(y.label||"")?1:0)-(/flash/i.test(x.label||"")?1:0)});
+var id="dlp"+(++dlN);
+return '<div class="dlx" style="--c:'+a.length+'"><button type="button" class="dl dlmain" aria-expanded="false" aria-controls="'+id+'"><span>Download</span><i>&#8595;</i></button><div class="dlpanel" id="'+id+'" aria-hidden="true">'+a.map(function(x,n){return '<a class="dl" style="--n:'+(n+1)+'" tabindex="-1" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+dIco(x.label||"")+'<span>'+lb(x.label||"Download")+'</span><i>&#8595;</i></a>'}).join("")+'</div></div>'}
 function sec(c,t,a){if(!a||!a.length)return"";return '<details class="ls '+c+'"><summary class="lh"><i></i>'+t+'<b class="ct">'+a.length+'</b><span class="lchev">&#9662;</span></summary><ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></details>'}
 function logs(r){var h=sec("ok","Work",r.working)+sec("bug","Bug",r.bug)+sec("fx","Bug Fixed",r.fixed)+sec("ad","Added",r.added)+sec("nt","Note",r.note);return '<div class="log">'+h.replace('<details class="ls','<details open class="ls')+'</div>'}
 ROMS.sort(function(a,b){return a.date<b.date?1:-1});
@@ -496,7 +544,7 @@ function render(){
     var its=DEVICES.slice().reverse().map(function(c){var r=ROMS.filter(function(x){return(x.device||DEVICES[0])==c})[0];return r?{c:c,r:r}:null}).filter(Boolean);
     if(its.length){
       L.innerHTML=(its.length>1?'<div class="thead">Latest releases</div>':'')+'<div class="tlist">'+its.map(function(o,i){var c=o.c,t=o.r;
-        return '<button class="teaser" type="button" style="--i:'+i+'" data-d="'+esc(c)+'" data-p="'+esc(t.project)+'"><span class="te">Latest &middot; '+esc(c)+'</span><span class="tn">'+esc(t.name)+'</span><span class="tm">'+(DEVNAMES[c]?esc(DEVNAMES[c])+' &middot; ':'')+esc(t.project)+' &middot; '+fmt(t.date)+'</span><span class="tgo">View release <i>&#8594;</i></span></button>'}).join("")+'</div><p class="thint">Or pick your device above to see all of its releases.</p>'}
+        return '<button class="teaser" type="button" style="--i:'+i+';--z:'+(i+1)+';--k:'+(1-(its.length-1-i)*.045).toFixed(3)+';--bk:'+(1-(its.length-1-i)*.14).toFixed(2)+'" data-d="'+esc(c)+'" data-p="'+esc(t.project)+'"><span class="trow"><span class="te">Latest &middot; '+esc(c)+'</span>'+by(t)+'</span><span class="tn">'+esc(t.name)+'</span><span class="tm">'+(DEVNAMES[c]?esc(DEVNAMES[c])+' &middot; ':'')+esc(t.project)+' &middot; '+fmt(t.date)+'</span><span class="tgo">View release <i>&#8594;</i></span></button>'}).join("")+'</div><p class="thint">Or pick your device above to see all of its releases.</p>'}
     else L.innerHTML='<div class="empty-card"><div class="ei">&#8593;</div><h3>Select a device</h3><p>Pick your device above to see its ROM releases.</p></div>';
     return}
   var list=ROMS.filter(function(r){return r.project==cur&&(r.device||DEVICES[0])==dev}),pr=PROJECTS.filter(function(x){return x.id==cur})[0],h="";
@@ -505,7 +553,7 @@ function render(){
   document.getElementById("n").textContent=list.length;document.getElementById("nl").textContent=list.length==1?"release":"releases";
   list.forEach(function(r,i){
     h+='<div class="item" style="--i:'+i+'"><span class="when">'+fmt(r.date)+(i==0?'<b class="latest">Latest</b>':'')+'</span>';
-    h+='<div class="feat cd"><div class="hd"><h2>'+esc(r.name)+'</h2>'+by(r)+'</div><p class="dev">'+esc(r.target)+'</p>'+dl(r)+specs(r)+'</div>';
+    h+='<div class="feat cd"><div class="hd"><h2>'+esc(r.name)+'</h2>'+by(r)+'</div><p class="dev">'+esc(r.target)+'</p>'+specs(r)+dl(r)+'</div>';
     h+='</div>';
   });
   if(!list.length)h='<div class="note"><h3>First release coming soon</h3><p>Join the Telegram group to get notified when it drops.</p></div>';
@@ -537,6 +585,19 @@ mb.onclick=function(){setSheet(true)};
 document.getElementById("close").onclick=document.getElementById("scrim").onclick=function(){setSheet(false)};
 document.addEventListener("keydown",function(e){if(e.key=="Escape"&&document.body.classList.contains("open"))setSheet(false)});
 drawD();render();
+
+// ---- tombol Download: tumpukan membuka/menutup ----
+L.addEventListener("click",function(e){
+  var x=e.target.closest&&e.target.closest(".dlx");if(!x)return;
+  var op=x.classList.contains("open"),mn=e.target.closest(".dlmain");
+  if(op&&!mn)return;
+  var o=!op;
+  x.classList.toggle("open",o);
+  x.querySelector(".dlmain").setAttribute("aria-expanded",o);
+  x.querySelector(".dlpanel").setAttribute("aria-hidden",!o);
+  Array.prototype.forEach.call(x.querySelectorAll(".dlpanel a"),function(a){a.tabIndex=o?0:-1});
+  if(o)setTimeout(function(){var ov=x.getBoundingClientRect().bottom-innerHeight+16;if(ov>0)scrollBy({top:ov,behavior:(typeof RM!=="undefined"&&RM)?"auto":"smooth"})},460);
+});
 </script>
 </body>
 </html>
